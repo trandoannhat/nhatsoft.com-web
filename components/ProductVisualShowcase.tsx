@@ -14,69 +14,105 @@ export default function ProductVisualShowcase({
   if (!showcases || showcases.length === 0) return null;
 
   return (
-    <div className="bg-white py-16 px-4 sm:px-6 lg:px-8 mt-12 border-t border-slate-200/90">
+    <section className="bg-white py-16 px-4 sm:px-6 lg:px-8 mt-12 border-t border-slate-200/90">
       <div className="max-w-7xl mx-auto space-y-20">
+        {/* =====================================================
+            SECTION HEADER
+        ===================================================== */}
         <div className="text-center">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
-            CORE MODULES // TÍNH NĂNG CỐT LÕI
+            PROJECT SHOWCASE // HÌNH ẢNH DỰ ÁN
           </div>
+
           <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Kiến trúc nghiệp vụ chuyên sâu
+            Giao diện & chức năng tiêu biểu
           </h2>
+
           <p className="mt-3 max-w-2xl mx-auto text-base text-slate-600 leading-relaxed">
-            Các module được thiết kế tối ưu dữ liệu lớn, giao diện kỹ thuật số
-            trực quan và bảo mật tuyệt đối cho mọi phiên làm việc.
+            Một số màn hình và chức năng được xây dựng trong quá trình phát
+            triển hệ thống, thể hiện cách tổ chức giao diện và xử lý nghiệp vụ.
           </p>
         </div>
 
+        {/* =====================================================
+            SHOWCASE ITEMS
+        ===================================================== */}
         {showcases.map((showcase, index) => {
           const isEven = index % 2 === 0;
+
           const LucideIcon =
             (Icons[showcase.icon as keyof typeof Icons] as React.ElementType) ||
             Icons.CheckCircle;
 
           return (
             <div
-              key={index}
-              className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center group ${isEven ? "" : "lg:flex-row-reverse"}`}
+              key={`${product.id}-${index}`}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center group"
             >
-              {/* Image Section */}
+              {/* =================================================
+                  IMAGE
+              ================================================= */}
               <div
                 className={`relative ${isEven ? "lg:order-1" : "lg:order-2"}`}
               >
                 <div className="relative rounded-xl shadow-sm border border-slate-200 overflow-hidden bg-slate-50 aspect-[16/10]">
                   <Image
                     src={showcase.imagePath}
-                    alt={showcase.title}
+                    alt={`${showcase.title} - ${product.title}`}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out border-b border-slate-200"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-top group-hover:scale-[1.025] transition-transform duration-700 ease-out"
                     priority={index === 0}
                   />
-                  {/* Subtle technical overlay frame */}
-                  <div className="absolute inset-0 border border-slate-900/5 rounded-xl pointer-events-none"></div>
+
+                  {/* Khung viền nhẹ */}
+                  <div className="absolute inset-0 border border-slate-900/5 rounded-xl pointer-events-none" />
+
+                  {/* Project index */}
+                  <div className="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-md bg-slate-900/75 backdrop-blur-sm text-white font-mono text-[10px] tracking-wider">
+                    SCREEN {String(index + 1).padStart(2, "0")}
+                  </div>
                 </div>
               </div>
 
-              {/* Text Section */}
+              {/* =================================================
+                  DESCRIPTION
+              ================================================= */}
               <div
                 className={`space-y-5 ${isEven ? "lg:order-2" : "lg:order-1"}`}
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 shadow-xs">
+                <div className="flex items-start gap-4">
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 shadow-xs shrink-0">
                     <LucideIcon className="w-6 h-6 text-brand-600" />
                   </div>
-                  <h3 className="text-[22px] font-bold text-slate-900 tracking-tight">
-                    {showcase.title}
-                  </h3>
+
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-1.5">
+                      FEATURE / MODULE
+                    </div>
+
+                    <h3 className="text-[22px] font-bold text-slate-900 tracking-tight">
+                      {showcase.title}
+                    </h3>
+                  </div>
                 </div>
-                <p className="text-[15px] text-slate-600 leading-relaxed">
+
+                <p className="text-[15px] text-slate-600 leading-relaxed max-w-xl">
                   {showcase.desc}
                 </p>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    Technical showcase
+                  </span>
+                </div>
               </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

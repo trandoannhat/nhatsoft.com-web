@@ -1,86 +1,144 @@
-// Cập nhật chuẩn SEO cho NhatSoft - Giao diện Enterprise
+// app/layout.tsx
+// SEO & Layout cho NhatSoft - Software Development & Technology
+
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
-// Cấu hình font Inter (Font chữ chính)
+// ============================================================
+// FONT
+// ============================================================
+
+// Font chữ chính
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Cấu hình font JetBrains Mono (Dùng cho thông số kỹ thuật, code, thẻ tag)
+// Font monospace dùng cho công nghệ, thông số kỹ thuật, code,
+// tags và các thành phần kỹ thuật.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-// Thiết lập Viewport riêng (Chuẩn Next.js 14+)
+// ============================================================
+// VIEWPORT
+// ============================================================
+
 export const viewport: Viewport = {
-  themeColor: "#2563eb", // Chuyển sang dải màu brand-600 mới
+  themeColor: "#2563eb",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
 };
 
-// Cấu hình chuẩn SEO & Open Graph cho NhatSoft (Đã giữ nguyên dữ liệu của bạn)
+// ============================================================
+// SEO METADATA
+// ============================================================
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://nhatsoft.com"),
+
   title: {
-    default: "NhatSoft - Giải pháp phần mềm & Kiến trúc Enterprise",
+    default: "NhatSoft - Software Development & Technology",
     template: "%s | NhatSoft",
   },
+
   description:
-    "Hệ sinh thái phần mềm đóng gói chuẩn Enterprise. Chuyên tư vấn kiến trúc hệ thống, phát triển Web/Mobile App và cung cấp dịch vụ API chất lượng cao.",
+    "NhatSoft phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế. Tập trung vào kiến trúc hệ thống, ứng dụng doanh nghiệp, API và các giải pháp Web hiện đại.",
+
   keywords: [
-    "công ty phần mềm",
-    "giải pháp doanh nghiệp",
-    "thiết kế web",
-    "hệ thống CRM",
-    "API",
-    "mã nguồn",
-    ".NET 8",
-    "Next.js",
     "NhatSoft",
+    "phát triển phần mềm",
+    "công ty phần mềm",
+    "phát triển Web",
+    "ứng dụng Web",
+    "phần mềm doanh nghiệp",
+    "phát triển phần mềm theo yêu cầu",
+    "Web Application",
+    "API",
+    ".NET",
+    ".NET 8",
+    "React",
+    "Next.js",
+    "PostgreSQL",
+    "SQL Server",
+    "Software Development",
   ],
-  authors: [{ name: "NhatDev", url: "https://nhatdev.top" }],
-  creator: "NhatSoft Team",
+
+  authors: [
+    {
+      name: "NhatSoft",
+      url: "https://nhatsoft.com",
+    },
+  ],
+
+  creator: "NhatSoft",
+
   publisher: "NhatSoft",
+
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
+
+  // ==========================================================
+  // OPEN GRAPH
+  // ==========================================================
+
   openGraph: {
     type: "website",
+
     locale: "vi_VN",
+
     url: "https://nhatsoft.com",
-    title: "NhatSoft - Giải pháp phần mềm & Kiến trúc Enterprise",
+
+    title: "NhatSoft - Software Development & Technology",
+
     description:
-      "Hệ sinh thái phần mềm đóng gói chuẩn Enterprise. Tối ưu vận hành và bứt phá doanh thu cho doanh nghiệp của bạn.",
-    siteName: "NhatSoft Ecosystem",
+      "Phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế.",
+
+    siteName: "NhatSoft",
+
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "NhatSoft Ecosystem Thumbnail",
+        alt: "NhatSoft - Software Development & Technology",
       },
     ],
   },
+
+  // ==========================================================
+  // TWITTER / X
+  // ==========================================================
+
   twitter: {
     card: "summary_large_image",
-    title: "NhatSoft - Giải pháp phần mềm Enterprise",
-    description: "Hệ sinh thái phần mềm đóng gói chuẩn Enterprise.",
+
+    title: "NhatSoft - Software Development & Technology",
+
+    description:
+      "Phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế.",
+
     images: ["/opengraph-image.png"],
   },
+
+  // ==========================================================
+  // ROBOTS
+  // ==========================================================
+
   robots: {
     index: true,
     follow: true,
+
     googleBot: {
       index: true,
       follow: true,
@@ -91,6 +149,10 @@ export const metadata: Metadata = {
   },
 };
 
+// ============================================================
+// ROOT LAYOUT
+// ============================================================
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -99,16 +161,32 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
-        {/* Nhúng bộ icon Material Symbols Outlined từ giao diện mới */}
+        {/* Material Symbols Outlined */}
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
         />
       </head>
-      {/* Cập nhật class body theo chuẩn Enterprise (text-[15px], màu selection) */}
-      <body className="bg-white font-sans text-slate-800 text-[15px] leading-relaxed antialiased selection:bg-brand-600 selection:text-white min-h-screen flex flex-col">
+
+      <body
+        className="
+          bg-white
+          font-sans
+          text-slate-800
+          text-[15px]
+          leading-relaxed
+          antialiased
+          selection:bg-brand-600
+          selection:text-white
+          min-h-screen
+          flex
+          flex-col
+        "
+      >
         <Header />
+
         <main className="flex-grow flex flex-col">{children}</main>
+
         <Footer />
       </body>
     </html>

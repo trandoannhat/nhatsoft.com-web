@@ -22,28 +22,24 @@ export interface WorkflowStep {
 // 1. Số liệu thống kê thực tế
 export const COMPANY_STATS: CompanyStat[] = [
   {
-    value: "8+",
+    value: "10+",
     label: "Năm kinh nghiệm",
-    desc: "Phát triển phần mềm doanh nghiệp",
-    color: "text-slate-900",
+    desc: "Phát triển phần mềm và hệ thống Web",
   },
   {
-    value: "120+",
-    label: "Dự án bàn giao",
-    desc: "Cho các tập đoàn & SME quy mô lớn",
-    color: "text-brand-600",
+    value: "Web",
+    label: "Nền tảng chính",
+    desc: "Ứng dụng Web và hệ thống quản trị",
   },
   {
-    value: "50+",
-    label: "Kỹ sư chuyên sâu",
-    desc: "Senior .NET, Next.js & Cloud Architects",
-    color: "text-slate-900",
+    value: ".NET",
+    label: "Công nghệ chủ đạo",
+    desc: "Xây dựng hệ thống Backend và API",
   },
   {
-    value: "99.4%",
-    label: "Khách hàng hài lòng",
-    desc: "Tỷ lệ hợp đồng đồng hành dài hạn",
-    color: "text-brand-600",
+    value: "Flexible",
+    label: "Mô hình triển khai",
+    desc: "Linh hoạt theo yêu cầu dự án",
   },
 ];
 
@@ -51,60 +47,61 @@ export const COMPANY_STATS: CompanyStat[] = [
 export const SERVICES: ServiceCore[] = [
   {
     icon: "corporate_fare",
-    title: "Enterprise Software",
-    desc: "Hệ thống ERP lõi, quản trị tài chính kế toán cam kết, quản lý chuỗi cung ứng SCM và vận hành chuỗi phân phối đa điểm phức tạp.",
-    tags: ["ERP Lõi", "SCM Chuỗi", "Báo cáo real-time"],
+    title: "Business Applications",
+    desc: "Phát triển các hệ thống phần mềm phục vụ quản lý, vận hành và số hóa quy trình nghiệp vụ cho doanh nghiệp.",
+    tags: ["Web Application", "Business System", "Management"],
   },
   {
     icon: "cloud_sync",
-    title: "SaaS Platforms",
-    desc: "Xây dựng nền tảng B2B SaaS quy mô lớn với kiến trúc Multi-Tenant phân lập dữ liệu, tự động onboarding, dynamic billing.",
-    tags: ["Multi-Tenant", "Billing Meter", "RBAC Matrix"],
+    title: "Web & SaaS Architecture",
+    desc: "Thiết kế kiến trúc ứng dụng Web có khả năng mở rộng, hỗ trợ Multi-Tenant, phân quyền và triển khai trên môi trường Cloud.",
+    tags: ["Multi-Tenant", "RBAC", "Cloud"],
   },
   {
     icon: "terminal",
-    title: "Custom Software",
-    desc: "Phát triển phần mềm may đo chuyên sâu theo yêu cầu nghiệp vụ đặc thù trên nền .NET 8/9 và Next.js, không dư thừa tính năng.",
-    tags: [".NET 8/9 LTS", "Next.js 15", "DDD Pattern"],
+    title: "Custom Development",
+    desc: "Phát triển các ứng dụng và hệ thống Web theo yêu cầu nghiệp vụ, tập trung vào tính thực tế, khả năng mở rộng và bảo trì.",
+    tags: [".NET", "React", "Next.js"],
   },
   {
     icon: "integration_instructions",
-    title: "Cloud & Integration",
-    desc: "Tích hợp liên thông hệ thống qua REST API, Kafka/RabbitMQ, cổng thanh toán quốc tế và hạ tầng microservices Azure/K8s.",
-    tags: ["Microservices", "Kafka / MQ", "API Gateway"],
+    title: "System Integration",
+    desc: "Xây dựng API và kết nối giữa các hệ thống, hỗ trợ trao đổi dữ liệu và tích hợp các dịch vụ bên ngoài.",
+    tags: ["REST API", "Integration", "Database"],
   },
 ];
 
 // 3. Quy trình phát triển Agile
+
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     step: "01",
-    title: "Khám phá & Phân tích",
-    desc: "Khảo sát nghiệp vụ chi tiết, xác định phạm vi, lập tài liệu đặc tả SRS và kiến trúc tổng thể.",
+    title: "Phân tích",
+    desc: "Tìm hiểu yêu cầu, nghiệp vụ và xác định phạm vi của hệ thống.",
   },
   {
     step: "02",
-    title: "Kiến trúc & UX",
-    desc: "Thiết kế cơ sở dữ liệu, Domain Models, Wireframes và luồng người dùng chi tiết.",
+    title: "Thiết kế",
+    desc: "Thiết kế kiến trúc, cơ sở dữ liệu và luồng sử dụng phù hợp với yêu cầu.",
   },
   {
     step: "03",
-    title: "Phát triển Agile",
-    desc: "Chia Sprint 2 tuần/lần, lập trình theo chuẩn Clean Architecture, cập nhật demo liên tục.",
+    title: "Phát triển",
+    desc: "Phát triển theo từng giai đoạn, ưu tiên tính ổn định và khả năng mở rộng.",
   },
   {
     step: "04",
-    title: "QA & Bảo mật",
-    desc: "Kiểm thử Unit, Integration, Stress test và rà soát bảo mật chuyên sâu chuẩn OWASP.",
+    title: "Kiểm thử",
+    desc: "Kiểm tra chức năng, dữ liệu và các trường hợp sử dụng trước khi triển khai.",
   },
   {
     step: "05",
-    title: "Triển khai Cloud",
-    desc: "Tự động hóa CI/CD, đóng gói Docker/Kubernetes, triển khai staging sang production Zero-downtime.",
+    title: "Triển khai",
+    desc: "Đưa hệ thống vào môi trường sử dụng và cấu hình theo nhu cầu thực tế.",
   },
   {
     step: "06",
-    title: "Vận hành 24/7 SLA",
-    desc: "Giám sát APM thời gian thực, sao lưu định kỳ, cam kết SLA phản hồi sự cố dưới 15 phút.",
+    title: "Vận hành",
+    desc: "Theo dõi, bảo trì và tiếp tục hoàn thiện hệ thống theo nhu cầu sử dụng.",
   },
 ];
