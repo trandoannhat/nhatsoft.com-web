@@ -6,6 +6,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import UtmCaptureTracker from "@/components/UtmCaptureTracker";
 
 // ============================================================
 // FONT
@@ -183,6 +184,7 @@ export default function RootLayout({
           flex-col
         "
       >
+        <UtmCaptureTracker />
         <Header />
 
         <main className="flex-grow flex flex-col">{children}</main>

@@ -1,9 +1,20 @@
-// Định nghĩa cấu trúc chuẩn bị cho Backend trả về sau này
+export const CONTACT_INFO = {
+  hotlineRaw: process.env.NEXT_PUBLIC_CONTACT_PHONE || "0907011886",
+  hotlineDisplay:
+    process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "0907 011 886",
+  zaloUrl: `https://zalo.me/${process.env.NEXT_PUBLIC_ZALO_PHONE || "0907011886"}`,
+  email: "doannhatit@gmail.com",
+  apiBaseUrl: (
+    process.env.NEXT_PUBLIC_API_URL || "https://api.nhatsoft.com/api/v1"
+  ).replace(/\/+$/, ""),
+  tenantHost: process.env.NEXT_PUBLIC_TENANT_HOST || "nhatsoft.com",
+} as const;
+
 export interface CompanyStat {
   value: string;
   label: string;
   desc: string;
-  color?: string; // Dùng để highlight màu riêng (vd: brand-600)
+  color?: string;
 }
 
 export interface ServiceCore {
@@ -19,7 +30,6 @@ export interface WorkflowStep {
   desc: string;
 }
 
-// 1. Số liệu thống kê thực tế
 export const COMPANY_STATS: CompanyStat[] = [
   {
     value: "10+",
@@ -43,7 +53,6 @@ export const COMPANY_STATS: CompanyStat[] = [
   },
 ];
 
-// 2. Dịch vụ & Năng lực cốt lõi
 export const SERVICES: ServiceCore[] = [
   {
     icon: "corporate_fare",
@@ -70,8 +79,6 @@ export const SERVICES: ServiceCore[] = [
     tags: ["REST API", "Integration", "Database"],
   },
 ];
-
-// 3. Quy trình phát triển Agile
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {

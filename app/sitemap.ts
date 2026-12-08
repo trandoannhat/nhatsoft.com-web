@@ -1,27 +1,30 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { PRODUCTS } from "../data/products";
 
+const BASELINE_DATE = new Date("2026-09-01T00:00:00.000Z");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Lấy danh sách URL tĩnh
-  const routes = [
+  const routes: MetadataRoute.Sitemap = [
     {
       url: "https://nhatsoft.com",
-      lastModified: new Date(),
+      lastModified: BASELINE_DATE,
       changeFrequency: "weekly",
       priority: 1,
-    } as const,
+    },
+    {
+      url: "https://nhatsoft.com/pos",
+      lastModified: BASELINE_DATE,
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
   ];
 
-  // Lặp qua mảng Data để tự động sinh URL cho tất cả sản phẩm
-  const productUrls = PRODUCTS.map(
-    (product) =>
-      ({
-        url: `https://nhatsoft.com/products/${product.id}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly",
-        priority: 0.8,
-      }) as const,
-  );
+  const productUrls: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
+    url: `https://nhatsoft.com/products/${product.id}`,
+    lastModified: BASELINE_DATE,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
 
   return [...routes, ...productUrls];
 }
