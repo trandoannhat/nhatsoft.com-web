@@ -76,6 +76,33 @@ function isValidVietnamPhone(normalized: string): boolean {
   return /^(?:\+?84|0)(?:3|5|7|8|9)\d{8}$/.test(normalized);
 }
 
+function resolveLeadCaptureEndpoint(configuredBaseUrl?: string): string {
+  const raw = (configuredBaseUrl || process.env.NEXT_PUBLIC_API_URL || "")
+    .trim()
+    .replace(/\/+$/, "");
+  const isProdBrowser =
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1";
+
+  let base = raw;
+  if (
+    !base ||
+    !/^https?:\/\//i.test(base) ||
+    (isProdBrowser && /localhost|127\.0\.0\.1/i.test(base))
+  ) {
+    base = isProdBrowser
+      ? "https://api.nhatsoft.com/api/v1"
+      : "https://localhost:7140/api/v1";
+  } else if (/\/api$/i.test(base)) {
+    base = `${base}/v1`;
+  } else if (!/\/api\/v\d+$/i.test(base)) {
+    base = `${base}/api/v1`;
+  }
+
+  return `${base}/public/leads/capture`;
+}
+
 function ConsultationDialogBody({
   onClose,
   productName,
@@ -145,20 +172,29 @@ function ConsultationDialogBody({
     };
 
     setIsSubmitting(true);
+    const captureUrl = resolveLeadCaptureEndpoint(CONTACT_INFO.apiBaseUrl);
+    const requestInit: RequestInit = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-Tenant-Host": CONTACT_INFO.tenantHost || "nhatsoft.com",
+      },
+      body: JSON.stringify(payload),
+    };
+
     try {
-      const res = await fetch(`${CONTACT_INFO.apiBaseUrl}/public/leads/capture`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          "X-Tenant-Host": CONTACT_INFO.tenantHost,
-        },
-        body: JSON.stringify(payload),
-      });
+      let res = await fetch(captureUrl, requestInit);
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        await new Promise((r) => setTimeout(r, 1500));
+        res = await fetch(captureUrl, requestInit);
+      }
 
       if (!res.ok) {
         let serverMessage =
-          "Hệ thống đang bận tạm thời. Bạn vui lòng bấm nút Zalo bên dưới để nhận tài khoản Demo ngay lập tức.";
+          res.status === 429
+            ? "Bạn vừa gửi yêu cầu liên tiếp. Vui lòng đợi khoảng 30 giây rồi thử lại hoặc nhắn trực tiếp qua Zalo bên dưới."
+            : "Hệ thống đang bận tạm thời. Bạn vui lòng bấm nút Zalo bên dưới để nhận tài khoản Demo ngay lập tức.";
         try {
           const errJson = (await res.json()) as {
             message?: string;
