@@ -17,10 +17,14 @@ import {
 } from "lucide-react";
 
 import { PRODUCTS } from "../../../data/products";
+import { CONTACT_INFO } from "@/data/company";
 import ProductVisualShowcase from "@/components/ProductVisualShowcase";
+import ProductActionCard from "@/components/ProductActionCard";
 
-// Giữ nguyên mapping icon để tương thích với dữ liệu TechStack hiện tại
-const TechIconMap: Record<string, any> = {
+const TechIconMap: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   Server,
   Code2,
   Database,
@@ -51,7 +55,7 @@ export async function generateMetadata({
   const ogImageUrl =
     project.visualShowcases && project.visualShowcases.length > 0
       ? `${baseUrl}${project.visualShowcases[0].imagePath}`
-      : `${baseUrl}/default-thumbnail.png`;
+      : `${baseUrl}/opengraph-image.png`;
 
   return {
     title: project.title,
@@ -85,11 +89,6 @@ export default async function ProductDetail({
     notFound();
   }
 
-  /*
-   * Ưu tiên ảnh thứ 3 làm hero nếu có.
-   * Nếu không có thì sử dụng ảnh đầu tiên.
-   * Giữ nguyên cơ chế này để không ảnh hưởng đến visualShowcases hiện tại.
-   */
   const heroImage =
     project.visualShowcases && project.visualShowcases.length >= 3
       ? project.visualShowcases[2].imagePath
@@ -110,9 +109,7 @@ export default async function ProductDetail({
 
   return (
     <div className="bg-white text-slate-800 font-sans pb-24 w-full overflow-hidden text-[15px] pt-16">
-      {/* =========================================================
-          1. BREADCRUMB
-      ========================================================= */}
+      {/* 1. BREADCRUMB */}
       <div className="border-b border-slate-200 bg-slate-50/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <Link
@@ -144,15 +141,9 @@ export default async function ProductDetail({
       </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        {/* =========================================================
-            2. PROJECT HERO
-        ========================================================= */}
+        {/* 2. PROJECT HERO */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 mb-24 items-center">
-          {/* -----------------------------------------------------
-              CỘT TEXT
-          ----------------------------------------------------- */}
           <div className="order-2 lg:order-1">
-            {/* Category */}
             <div className="flex flex-wrap items-center gap-3 mb-6 font-mono">
               <span className="px-2.5 py-1 text-[10px] font-bold rounded bg-brand-50 text-brand-700 border border-brand-200 uppercase tracking-wider">
                 {categoryName}
@@ -163,17 +154,14 @@ export default async function ProductDetail({
               </span>
             </div>
 
-            {/* Title */}
             <h1 className="text-3xl md:text-[42px] lg:text-[48px] font-extrabold text-slate-900 mb-5 leading-[1.15] tracking-tight">
               {project.title}
             </h1>
 
-            {/* Description */}
             <p className="text-[15.5px] text-slate-600 mb-8 leading-relaxed max-w-xl">
               {project.fullDescription}
             </p>
 
-            {/* Project metadata */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
               <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
@@ -203,16 +191,17 @@ export default async function ProductDetail({
               </div>
             </div>
 
-            {/* CTA - chuyển từ bán sản phẩm sang liên hệ chung */}
             <div className="flex flex-wrap gap-3">
               <a
-                href="tel:0937120121"
+                href={CONTACT_INFO.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-brand-700 transition-all shadow-sm text-[14px] group"
               >
                 <span className="material-symbols-outlined text-[18px]">
-                  call
+                  chat
                 </span>
-                Trao đổi về dự án
+                Nhắn Zalo trao đổi ngay
                 <span className="material-symbols-outlined text-[16px] opacity-70 group-hover:translate-x-0.5 transition-transform">
                   arrow_forward
                 </span>
@@ -230,9 +219,6 @@ export default async function ProductDetail({
             </div>
           </div>
 
-          {/* -----------------------------------------------------
-              CỘT HERO IMAGE
-          ----------------------------------------------------- */}
           <div className="order-1 lg:order-2 relative rounded-xl overflow-hidden shadow-md border border-slate-200 aspect-[4/3] sm:aspect-video bg-slate-50 flex items-center justify-center w-full group">
             {heroImage ? (
               <>
@@ -246,7 +232,6 @@ export default async function ProductDetail({
 
                 <div className="absolute inset-0 border border-slate-900/5 rounded-xl pointer-events-none" />
 
-                {/* Technical overlay nhẹ */}
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
                   <div className="px-2.5 py-1.5 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-mono">
                     PROJECT / {project.id}
@@ -275,13 +260,10 @@ export default async function ProductDetail({
           </div>
         </div>
 
-        {/* =========================================================
-            3. VISUAL SHOWCASE
-        ========================================================= */}
+        {/* 3. VISUAL SHOWCASE */}
         <div className="mb-24">
           <ProductVisualShowcase product={project} />
 
-          {/* SaaS Core technical domains */}
           {project.id === "saas-core-engine" && (
             <section className="mt-20">
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
@@ -315,17 +297,9 @@ export default async function ProductDetail({
           )}
         </div>
 
-        {/* =========================================================
-            4. TECHNICAL INFORMATION
-        ========================================================= */}
+        {/* 4. TECHNICAL INFORMATION */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* =====================================================
-              CỘT TRÁI
-          ===================================================== */}
           <div className="lg:col-span-8 space-y-20">
-            {/* ---------------------------------------------------
-                TECH STACK
-            --------------------------------------------------- */}
             <section>
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
                 TECHNOLOGY STACK // NGĂN XẾP CÔNG NGHỆ
@@ -357,9 +331,6 @@ export default async function ProductDetail({
               </div>
             </section>
 
-            {/* ---------------------------------------------------
-                FEATURES
-            --------------------------------------------------- */}
             <section>
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
                 FUNCTIONAL SCOPE // PHẠM VI CHỨC NĂNG
@@ -390,9 +361,6 @@ export default async function ProductDetail({
               </div>
             </section>
 
-            {/* ---------------------------------------------------
-                PROJECT DESCRIPTION
-            --------------------------------------------------- */}
             <section>
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
                 PROJECT NOTES // GHI CHÚ DỰ ÁN
@@ -414,95 +382,15 @@ export default async function ProductDetail({
             </section>
           </div>
 
-          {/* =====================================================
-              CỘT PHẢI
-              Thay ProductActionCard bằng thông tin kỹ thuật / liên hệ
-          ===================================================== */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24">
-            <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-              {/* Header */}
-              <div className="p-5 border-b border-slate-100 bg-slate-50/70">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500" />
-
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    Technical Showcase
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-slate-900">
-                  Thông tin dự án
-                </h3>
-              </div>
-
-              {/* Metadata */}
-              <div className="p-5 space-y-4">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-[13px] text-slate-500">Lĩnh vực</span>
-
-                  <span className="text-[13px] font-semibold text-slate-800 text-right">
-                    {categoryName}
-                  </span>
-                </div>
-
-                <div className="h-px bg-slate-100" />
-
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-[13px] text-slate-500">Phiên bản</span>
-
-                  <span className="text-[13px] font-semibold text-slate-800 font-mono">
-                    {project.version}
-                  </span>
-                </div>
-
-                <div className="h-px bg-slate-100" />
-
-                <div className="flex items-start justify-between gap-4">
-                  <span className="text-[13px] text-slate-500">Cập nhật</span>
-
-                  <span className="text-[13px] font-semibold text-slate-800 text-right">
-                    {project.lastUpdate}
-                  </span>
-                </div>
-
-                <div className="h-px bg-slate-100" />
-
-                <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">
-                    Technologies
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.techStack.slice(0, 6).map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-600"
-                      >
-                        {tech.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact */}
-              <div className="p-5 border-t border-slate-100 bg-slate-50/50">
-                <p className="text-[12.5px] text-slate-500 leading-relaxed mb-4">
-                  Nếu bạn đang có một bài toán tương tự, có thể trao đổi để cùng
-                  phân tích yêu cầu và lựa chọn hướng triển khai phù hợp.
-                </p>
-
-                <a
-                  href="tel:0937120121"
-                  className="flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-lg font-semibold text-[13.5px] transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[17px]">
-                    call
-                  </span>
-                  (+84) 0937 120 121
-                </a>
-              </div>
-            </div>
+            <ProductActionCard
+              productId={project.id}
+              productName={project.title}
+              categoryName={categoryName}
+              version={project.version}
+              lastUpdate={project.lastUpdate}
+              techStack={project.techStack.map((t) => t.name)}
+            />
           </aside>
         </div>
       </main>

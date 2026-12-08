@@ -1,23 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import {
   LayoutGrid,
-  ChevronLeft,
-  ChevronRight as ChevronRightIcon,
   CheckCircle2,
 } from "lucide-react";
 
 import { PRODUCTS } from "@/data/products";
-import { COMPANY_STATS, SERVICES, WORKFLOW_STEPS } from "@/data/company";
+import { COMPANY_STATS, CONTACT_INFO, SERVICES, WORKFLOW_STEPS } from "@/data/company";
 import ConsultationModal from "@/components/ConsultationModal";
 
 export default function NhatSoftProductHome() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
 
   /**
    * ============================================================
@@ -34,25 +30,7 @@ export default function NhatSoftProductHome() {
     (project) => project.visualShowcases && project.visualShowcases.length > 0,
   ).slice(0, 3);
 
-  /**
-   * Danh sách ảnh dùng cho khu showcase.
-   */
-  const sliderItems = PRODUCTS.filter(
-    (project) => project.visualShowcases && project.visualShowcases.length > 0,
-  );
-
-  /**
-   * Auto slide.
-   */
-  useEffect(() => {
-    if (sliderItems.length === 0) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % sliderItems.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [sliderItems.length]);
+  
 
   return (
     <div className="flex flex-col w-full min-h-screen bg-white font-sans text-slate-800 text-[15px] leading-relaxed pt-16">
@@ -621,8 +599,7 @@ export default function NhatSoftProductHome() {
                     <span>
                       Hotline:{" "}
                       <strong className="text-white font-semibold">
-                        (+84) 0937 120 121
-                      </strong>
+                        (+84) {CONTACT_INFO.hotlineDisplay}</strong>
                     </span>
                   </div>
 

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Zap, X, ShieldCheck, FileText } from "lucide-react";
+import { CONTACT_INFO } from "@/data/company";
 
 export default function Footer() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,7 +38,7 @@ export default function Footer() {
                     LIÊN HỆ:
                   </span>
 
-                  <span>(+84) 0937 120 121</span>
+                  <span>(+84) {CONTACT_INFO.hotlineDisplay}</span>
                 </div>
 
                 <div className="flex items-start gap-2">

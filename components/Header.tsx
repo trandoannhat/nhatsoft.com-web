@@ -3,11 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Zap } from "lucide-react";
+import { CONTACT_INFO } from "@/data/company";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { name: "NhatSoft POS", href: "/pos" },
     { name: "Năng lực", href: "/#services-section" },
     { name: "Nền tảng", href: "/#saas-core-section" },
     { name: "Lĩnh vực", href: "/#industries-section" },
@@ -116,13 +118,13 @@ export default function Header() {
               </Link>
 
               <a
-                href="tel:0937120121"
+                href={`tel:${CONTACT_INFO.hotlineRaw}`}
                 className="flex items-center justify-center gap-2 py-3 bg-slate-50 rounded-lg font-semibold text-slate-900 text-[14px] border border-slate-200 hover:bg-slate-100 transition-colors"
               >
                 <span className="material-symbols-outlined text-[18px] text-slate-500">
                   call
                 </span>
-                (+84) 0937 120 121
+                (+84) {CONTACT_INFO.hotlineDisplay}
               </a>
             </div>
           </div>
