@@ -1,30 +1,35 @@
-import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
+  ArrowRight,
+  Box,
+  CheckCircle2,
+  ChevronRight,
+  Code,
   Code2,
+  Cpu,
   Database,
+  Globe,
+  Layers,
   Layout,
+  LayoutGrid,
+  MessageCircle,
   Server,
   ShieldCheck,
-  Zap,
   Smartphone,
-  Box,
-  Code,
   Users,
+  Zap,
+  type LucideIcon,
 } from "lucide-react";
 
-import { PRODUCTS } from "../../../data/products";
+import { PRODUCTS } from "@/data/products";
 import { CONTACT_INFO } from "@/data/company";
 import ProductVisualShowcase from "@/components/ProductVisualShowcase";
 import ProductActionCard from "@/components/ProductActionCard";
 
-const TechIconMap: Record<
-  string,
-  React.ComponentType<{ className?: string }>
-> = {
+const TechIconMap: Record<string, LucideIcon> = {
   Server,
   Code2,
   Database,
@@ -34,7 +39,16 @@ const TechIconMap: Record<
   Zap,
   Code,
   Users,
+  DotNet: Cpu,
+  NextJs: Layers,
+  React: Layers,
+  Docker: Box,
+  WordPress: Globe,
 };
+
+export function generateStaticParams() {
+  return PRODUCTS.map((p) => ({ id: p.id }));
+}
 
 export async function generateMetadata({
   params,
@@ -51,6 +65,7 @@ export async function generateMetadata({
   }
 
   const baseUrl = "https://nhatsoft.com";
+  const canonicalUrl = `${baseUrl}/products/${project.id}`;
 
   const ogImageUrl =
     project.visualShowcases && project.visualShowcases.length > 0
@@ -60,11 +75,16 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.desc,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: project.title,
+      title: `${project.title} | NhatSoft`,
       description: project.desc,
       type: "article",
-      url: `${baseUrl}/products/${project.id}`,
+      locale: "vi_VN",
+      siteName: "NhatSoft",
+      url: canonicalUrl,
       images: [
         {
           url: ogImageUrl,
@@ -73,6 +93,12 @@ export async function generateMetadata({
           alt: project.title,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | NhatSoft`,
+      description: project.desc,
+      images: [ogImageUrl],
     },
   };
 }
@@ -108,82 +134,78 @@ export default async function ProductDetail({
             : "Technical Showcase";
 
   return (
-    <div className="bg-white text-slate-800 font-sans pb-24 w-full overflow-hidden text-[15px] pt-16">
+    <div className="w-full overflow-hidden bg-white pt-16 pb-24 font-sans text-[15px] text-slate-800">
       {/* 1. BREADCRUMB */}
       <div className="border-b border-slate-200 bg-slate-50/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 overflow-x-auto whitespace-nowrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap text-slate-500 sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden">
           <Link
             href="/"
-            className="hover:text-brand-600 transition-colors flex-shrink-0"
+            className="shrink-0 transition-colors hover:text-brand-600"
           >
             NhatSoft
           </Link>
 
-          <span className="material-symbols-outlined text-[14px] text-slate-300 flex-shrink-0">
-            chevron_right
-          </span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
 
           <Link
             href="/#case-studies-section"
-            className="hover:text-brand-600 transition-colors flex-shrink-0"
+            className="shrink-0 transition-colors hover:text-brand-600"
           >
-            Dự án
+            Dự án &amp; Giải pháp
           </Link>
 
-          <span className="material-symbols-outlined text-[14px] text-slate-300 flex-shrink-0">
-            chevron_right
-          </span>
+          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
 
-          <span className="text-brand-600 truncate font-bold">
+          <span className="truncate font-bold text-brand-600">
             {project.title}
           </span>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
         {/* 2. PROJECT HERO */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 mb-24 items-center">
+        <div className="mb-20 grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 lg:order-1">
-            <div className="flex flex-wrap items-center gap-3 mb-6 font-mono">
-              <span className="px-2.5 py-1 text-[10px] font-bold rounded bg-brand-50 text-brand-700 border border-brand-200 uppercase tracking-wider">
+            <div className="mb-5 flex flex-wrap items-center gap-2.5 font-mono">
+              <span className="rounded-md border border-brand-200 bg-brand-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-700">
                 {categoryName}
               </span>
 
-              <span className="text-[10px] text-slate-600 font-bold bg-slate-100 px-2.5 py-1 rounded border border-slate-200 uppercase tracking-wider">
+              <span className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                 {project.version}
               </span>
             </div>
 
-            <h1 className="text-3xl md:text-[42px] lg:text-[48px] font-extrabold text-slate-900 mb-5 leading-[1.15] tracking-tight">
+            <h1 className="mb-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-slate-950 md:text-[40px] lg:text-[44px]">
               {project.title}
             </h1>
 
-            <p className="text-[15.5px] text-slate-600 mb-8 leading-relaxed max-w-xl">
+            <p className="mb-8 max-w-xl text-[15.5px] leading-relaxed text-slate-600">
               {project.fullDescription}
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                  Category
+            <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Phân nhóm
                 </div>
                 <div className="text-[13px] font-semibold text-slate-800">
                   {categoryName}
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                  Version
+              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Mô hình
                 </div>
                 <div className="text-[13px] font-semibold text-slate-800">
                   {project.version}
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 col-span-2 sm:col-span-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                  Updated
+              <div className="col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:col-span-1">
+                <div className="mb-1 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Cập nhật
                 </div>
                 <div className="text-[13px] font-semibold text-slate-800">
                   {project.lastUpdate}
@@ -196,98 +218,87 @@ export default async function ProductDetail({
                 href={CONTACT_INFO.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-brand-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-brand-700 transition-all shadow-sm text-[14px] group"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-[14px] font-semibold text-white shadow-xs transition-all hover:bg-brand-700"
               >
-                <span className="material-symbols-outlined text-[18px]">
-                  chat
-                </span>
-                Nhắn Zalo trao đổi ngay
-                <span className="material-symbols-outlined text-[16px] opacity-70 group-hover:translate-x-0.5 transition-transform">
-                  arrow_forward
-                </span>
+                <MessageCircle className="h-4 w-4" />
+                <span>Nhắn Zalo trao đổi ngay</span>
+                <ArrowRight className="h-4 w-4 opacity-80 transition-transform group-hover:translate-x-0.5" />
               </a>
 
               <Link
                 href="/#case-studies-section"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:border-brand-300 hover:text-brand-600 hover:bg-brand-50 transition-all text-[14px]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-[14px] font-semibold text-slate-700 transition-all hover:border-brand-600 hover:text-brand-600"
               >
-                <span className="material-symbols-outlined text-[18px]">
-                  grid_view
-                </span>
-                Xem dự án khác
+                <LayoutGrid className="h-4 w-4" />
+                <span>Xem giải pháp khác</span>
               </Link>
             </div>
           </div>
 
-          <div className="order-1 lg:order-2 relative rounded-xl overflow-hidden shadow-md border border-slate-200 aspect-[4/3] sm:aspect-video bg-slate-50 flex items-center justify-center w-full group">
+          <div className="group relative order-1 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-md sm:aspect-video lg:order-2">
             {heroImage ? (
               <>
                 <Image
                   src={heroImage}
                   alt={`${project.title} - Giao diện hệ thống`}
                   fill
-                  className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-700 ease-out"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   priority
                 />
 
-                <div className="absolute inset-0 border border-slate-900/5 rounded-xl pointer-events-none" />
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-slate-900/5" />
 
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                  <div className="px-2.5 py-1.5 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-mono">
-                    PROJECT / {project.id}
+                <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-center justify-between">
+                  <div className="rounded-md bg-slate-900/80 px-2.5 py-1.5 font-mono text-[10px] text-white backdrop-blur-sm">
+                    SYSTEM / {project.id}
                   </div>
 
-                  <div className="px-2.5 py-1.5 rounded-md bg-white/90 backdrop-blur-sm text-slate-600 text-[10px] font-mono border border-white/50">
+                  <div className="rounded-md border border-white/50 bg-white/90 px-2.5 py-1.5 font-mono text-[10px] text-slate-700 backdrop-blur-sm">
                     {project.version}
                   </div>
                 </div>
               </>
             ) : (
-              <>
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-100 to-slate-50 opacity-50" />
-
-                <div className="text-center p-6 relative z-10">
-                  <div className="w-14 h-14 bg-white rounded-lg border border-slate-200 shadow-sm flex items-center justify-center mx-auto mb-4">
-                    <Box className="w-6 h-6 text-slate-400" />
-                  </div>
-
-                  <p className="text-slate-600 font-medium text-[14px]">
-                    Giao diện hệ thống
-                  </p>
+              <div className="relative z-10 p-6 text-center">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-xs">
+                  <Box className="h-6 w-6 text-slate-400" />
                 </div>
-              </>
+                <p className="text-[14px] font-medium text-slate-600">
+                  Giao diện hệ thống
+                </p>
+              </div>
             )}
           </div>
         </div>
 
         {/* 3. VISUAL SHOWCASE */}
-        <div className="mb-24">
+        <div className="mb-20">
           <ProductVisualShowcase product={project} />
 
           {project.id === "saas-core-engine" && (
-            <section className="mt-20">
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
+            <section className="mt-16">
+              <div className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">
                 APPLICATION DOMAINS // LĨNH VỰC ỨNG DỤNG
               </div>
 
-              <h2 className="text-2xl font-extrabold text-slate-900 mb-6 tracking-tight">
-                Các bài toán có thể áp dụng
+              <h2 className="mb-5 text-2xl font-extrabold tracking-tight text-slate-950">
+                Các bài toán có thể triển khai trên nền tảng lõi
               </h2>
 
               <div className="flex flex-wrap gap-2.5 font-mono text-[12px]">
                 {[
-                  "ERP",
-                  "CRM",
-                  "HRM",
-                  "Hotel Management",
-                  "Workflow",
-                  "E-Office",
-                  "Asset Management",
-                  "SaaS Platform",
+                  "POS F&B Multi-Branch",
+                  "Inventory & FIFO Warehouse",
+                  "CRM & Lead Automation",
+                  "HRM & Attendance",
+                  "Resident Management",
+                  "Workflow & E-Office",
+                  "Multi-Tenant SaaS",
                 ].map((item) => (
                   <span
                     key={item}
-                    className="px-3 py-1.5 rounded bg-slate-50 border border-slate-200 text-slate-700 hover:border-brand-300 hover:text-brand-700 hover:bg-brand-50 transition-colors cursor-default"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
                   >
                     {item}
                   </span>
@@ -297,32 +308,32 @@ export default async function ProductDetail({
           )}
         </div>
 
-        {/* 4. TECHNICAL INFORMATION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-8 space-y-20">
+        {/* 4. TECHNICAL INFORMATION & STICKY ACTION CARD */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="space-y-16 lg:col-span-8">
             <section>
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
+              <div className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">
                 TECHNOLOGY STACK // NGĂN XẾP CÔNG NGHỆ
               </div>
 
-              <h2 className="text-[26px] font-extrabold text-slate-900 mb-6 tracking-tight">
+              <h2 className="mb-6 text-[26px] font-extrabold tracking-tight text-slate-950">
                 Nền tảng kỹ thuật
               </h2>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {project.techStack.map((tech, idx) => {
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {project.techStack.map((tech) => {
                   const TechIcon = TechIconMap[tech.iconName] || Code2;
 
                   return (
                     <div
-                      key={idx}
-                      className="p-4 rounded-lg bg-white border border-slate-200 shadow-xs flex items-center gap-3 hover:border-brand-300 hover:shadow-sm transition-all"
+                      key={tech.name}
+                      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs transition-all hover:border-brand-300 hover:shadow-xs"
                     >
-                      <div className="p-2 rounded border border-slate-100 bg-slate-50 flex items-center justify-center">
-                        <TechIcon className="w-4 h-4 text-slate-600" />
+                      <div className="flex items-center justify-center rounded-lg border border-brand-100 bg-brand-50 p-2">
+                        <TechIcon className="h-4 w-4 text-brand-600" />
                       </div>
 
-                      <span className="font-semibold text-slate-800 text-[13.5px] font-mono">
+                      <span className="font-mono text-[13.5px] font-semibold text-slate-800">
                         {tech.name}
                       </span>
                     </div>
@@ -332,25 +343,23 @@ export default async function ProductDetail({
             </section>
 
             <section>
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
+              <div className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">
                 FUNCTIONAL SCOPE // PHẠM VI CHỨC NĂNG
               </div>
 
-              <h2 className="text-[26px] font-extrabold text-slate-900 mb-6 tracking-tight">
-                Phạm vi chức năng
+              <h2 className="mb-6 text-[26px] font-extrabold tracking-tight text-slate-950">
+                Phạm vi chức năng đáp ứng
               </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 {project.features.map((feature, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-3 bg-white p-4 rounded-lg border border-slate-200 shadow-xs"
+                    className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
                   >
-                    <span className="material-symbols-outlined text-[20px] text-brand-600 shrink-0 mt-0.5">
-                      check_circle
-                    </span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
 
-                    <span className="text-slate-700 text-[14px] leading-relaxed">
+                    <span className="text-[14px] leading-relaxed text-slate-700">
                       {feature.replace(
                         /[\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD10-\uDDFF]/g,
                         "",
@@ -362,27 +371,27 @@ export default async function ProductDetail({
             </section>
 
             <section>
-              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-brand-600 font-semibold mb-2">
-                PROJECT NOTES // GHI CHÚ DỰ ÁN
+              <div className="mb-2 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-brand-600">
+                DEPLOYMENT // TRIỂN KHAI &amp; MỞ RỘNG
               </div>
 
-              <h2 className="text-[26px] font-extrabold text-slate-900 mb-6 tracking-tight">
-                Tổng quan triển khai
+              <h2 className="mb-5 text-[26px] font-extrabold tracking-tight text-slate-950">
+                Linh hoạt mô hình vận hành
               </h2>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-                <p className="text-[14.5px] text-slate-600 leading-relaxed">
-                  Dự án được xây dựng theo hướng tập trung vào yêu cầu nghiệp vụ
-                  thực tế, khả năng mở rộng và tính ổn định trong quá trình vận
-                  hành. Kiến trúc và công nghệ có thể được điều chỉnh tùy theo
-                  quy mô, môi trường triển khai và yêu cầu cụ thể của từng hệ
-                  thống.
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-7">
+                <p className="text-[14.5px] leading-relaxed text-slate-600">
+                  Hệ thống được thiết kế theo kiến trúc Modular Monolith rõ
+                  ràng, cho phép triển khai nhanh dưới dạng Cloud SaaS đa chi
+                  nhánh hoặc đóng gói bản cài đặt độc lập (On-Premise / Windows
+                  Offline) tùy theo quy mô và yêu cầu bảo mật dữ liệu của từng
+                  đơn vị.
                 </p>
               </div>
             </section>
           </div>
 
-          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+          <div className="lg:col-span-4">
             <ProductActionCard
               productId={project.id}
               productName={project.title}
@@ -391,7 +400,7 @@ export default async function ProductDetail({
               lastUpdate={project.lastUpdate}
               techStack={project.techStack.map((t) => t.name)}
             />
-          </aside>
+          </div>
         </div>
       </main>
     </div>

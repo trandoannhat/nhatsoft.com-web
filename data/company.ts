@@ -1,8 +1,8 @@
 export const CONTACT_INFO = {
-  hotlineRaw: process.env.NEXT_PUBLIC_CONTACT_PHONE || "0907011886",
+  hotlineRaw: process.env.NEXT_PUBLIC_CONTACT_PHONE || "0937120121",
   hotlineDisplay:
-    process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "0907 011 886",
-  zaloUrl: `https://zalo.me/${process.env.NEXT_PUBLIC_ZALO_PHONE || "0907011886"}`,
+    process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "0937 120 121",
+  zaloUrl: `https://zalo.me/${process.env.NEXT_PUBLIC_ZALO_PHONE || "0937120121"}`,
   email: "doannhatit@gmail.com",
   apiBaseUrl: (
     process.env.NEXT_PUBLIC_API_URL || "https://api.nhatsoft.com/api/v1"

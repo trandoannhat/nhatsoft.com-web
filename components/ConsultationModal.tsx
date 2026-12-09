@@ -138,7 +138,7 @@ function ConsultationDialogBody({
 
     if (!isValidVietnamPhone(cleanPhone)) {
       setErrorMsg(
-        "Số điện thoại chưa đúng định dạng di động Việt Nam (VD: 0907011886).",
+        "Số điện thoại chưa đúng định dạng di động Việt Nam (VD: 0937120121).",
       );
       return;
     }

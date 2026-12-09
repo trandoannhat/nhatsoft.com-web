@@ -15,24 +15,24 @@ export default function PosCtaButtons({ variant }: PosCtaButtonsProps) {
   if (variant === "footer") {
     return (
       <>
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-brand-600 hover:bg-blue-50 font-bold text-sm sm:text-base transition-all cursor-pointer"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-brand-700 shadow-sm transition-all hover:bg-brand-50 sm:w-auto sm:text-base"
           >
-            Đăng ký nhận tài khoản Demo
-            <ArrowRight className="w-4 h-4" />
+            <span>Đăng ký nhận tài khoản Demo</span>
+            <ArrowRight className="h-4 w-4" />
           </button>
 
           <a
             href={CONTACT_INFO.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm sm:text-base border border-white/20 transition-all"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-brand-700/80 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-brand-800 sm:w-auto sm:text-base"
           >
-            <MessageCircle className="w-4 h-4" />
-            Chat Zalo: {CONTACT_INFO.hotlineDisplay}
+            <MessageCircle className="h-4 w-4" />
+            <span>Chat Zalo: {CONTACT_INFO.hotlineDisplay}</span>
           </a>
         </div>
 
@@ -48,32 +48,32 @@ export default function PosCtaButtons({ variant }: PosCtaButtonsProps) {
 
   return (
     <>
-      <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+      <div className="mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-600/20 transition-all hover:bg-brand-700 sm:w-auto sm:text-base"
         >
-          <Sparkles className="w-5 h-5" />
-          Đăng ký dùng thử miễn phí
+          <Sparkles className="h-4 w-4" />
+          <span>Đăng ký dùng thử miễn phí</span>
         </button>
 
         <a
           href={CONTACT_INFO.zaloUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm sm:text-base border border-slate-300 transition-all"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 transition-all hover:border-brand-600 hover:text-brand-600 sm:w-auto sm:text-base"
         >
-          <MessageCircle className="w-5 h-5 text-brand-600" />
-          Nhắn Zalo nhận Demo
+          <MessageCircle className="h-4 w-4 text-brand-600" />
+          <span>Nhắn Zalo nhận Demo</span>
         </a>
 
         <a
           href={`tel:${CONTACT_INFO.hotlineRaw}`}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm sm:text-base border border-slate-300 transition-all"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 font-mono text-sm font-semibold text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-100 sm:w-auto"
         >
-          <PhoneCall className="w-5 h-5 text-emerald-600" />
-          {CONTACT_INFO.hotlineDisplay}
+          <PhoneCall className="h-4 w-4 text-emerald-600" />
+          <span>{CONTACT_INFO.hotlineDisplay}</span>
         </a>
       </div>
 

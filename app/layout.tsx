@@ -1,75 +1,56 @@
-// app/layout.tsx
-// SEO & Layout cho NhatSoft - Software Development & Technology
-
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import UtmCaptureTracker from "@/components/UtmCaptureTracker";
+import FloatingZaloCta from "@/components/FloatingZaloCta";
 
-// ============================================================
-// FONT
-// ============================================================
-
-// Font chữ chính
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Font monospace dùng cho công nghệ, thông số kỹ thuật, code,
-// tags và các thành phần kỹ thuật.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin", "vietnamese"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-// ============================================================
-// VIEWPORT
-// ============================================================
-
 export const viewport: Viewport = {
-  themeColor: "#2563eb",
+  themeColor: "#1e40af",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
-
-// ============================================================
-// SEO METADATA
-// ============================================================
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nhatsoft.com"),
 
   title: {
-    default: "NhatSoft - Software Development & Technology",
+    default: "NhatSoft – Phần mềm Quản lý Bán hàng POS, Kho & Hệ thống SaaS",
     template: "%s | NhatSoft",
   },
 
   description:
-    "NhatSoft phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế. Tập trung vào kiến trúc hệ thống, ứng dụng doanh nghiệp, API và các giải pháp Web hiện đại.",
+    "NhatSoft cung cấp phần mềm quản lý bán hàng NhatSoft POS F&B, Quản lý Kho Offline/Cloud và phát triển hệ thống Web, nền tảng SaaS doanh nghiệp theo nhu cầu thực tế.",
+
+  alternates: {
+    canonical: "https://nhatsoft.com",
+  },
 
   keywords: [
     "NhatSoft",
+    "NhatSoft POS",
+    "phần mềm quản lý bán hàng",
+    "phần mềm quán cà phê",
+    "phần mềm quản lý kho",
     "phát triển phần mềm",
-    "công ty phần mềm",
-    "phát triển Web",
-    "ứng dụng Web",
-    "phần mềm doanh nghiệp",
-    "phát triển phần mềm theo yêu cầu",
-    "Web Application",
-    "API",
-    ".NET",
+    "hệ thống SaaS",
     ".NET 8",
     "React",
     "Next.js",
     "PostgreSQL",
-    "SQL Server",
-    "Software Development",
   ],
 
   authors: [
@@ -80,7 +61,6 @@ export const metadata: Metadata = {
   ],
 
   creator: "NhatSoft",
-
   publisher: "NhatSoft",
 
   formatDetection: {
@@ -89,57 +69,35 @@ export const metadata: Metadata = {
     telephone: false,
   },
 
-  // ==========================================================
-  // OPEN GRAPH
-  // ==========================================================
-
   openGraph: {
     type: "website",
-
     locale: "vi_VN",
-
     url: "https://nhatsoft.com",
-
-    title: "NhatSoft - Software Development & Technology",
-
+    title: "NhatSoft – Phần mềm Quản lý Bán hàng POS, Kho & Hệ thống SaaS",
     description:
-      "Phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế.",
-
+      "Giải pháp phần mềm thực chiến cho quán F&B, kho vật tư và hệ thống Web doanh nghiệp.",
     siteName: "NhatSoft",
-
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "NhatSoft - Software Development & Technology",
+        alt: "NhatSoft – Phần mềm Quản lý Bán hàng POS, Kho & Hệ thống SaaS",
       },
     ],
   },
 
-  // ==========================================================
-  // TWITTER / X
-  // ==========================================================
-
   twitter: {
     card: "summary_large_image",
-
-    title: "NhatSoft - Software Development & Technology",
-
+    title: "NhatSoft – Phần mềm Quản lý Bán hàng POS, Kho & Hệ thống SaaS",
     description:
-      "Phát triển phần mềm, hệ thống Web và nền tảng công nghệ theo nhu cầu thực tế.",
-
+      "Giải pháp phần mềm thực chiến cho quán F&B, kho vật tư và hệ thống Web doanh nghiệp.",
     images: ["/opengraph-image.png"],
   },
-
-  // ==========================================================
-  // ROBOTS
-  // ==========================================================
 
   robots: {
     index: true,
     follow: true,
-
     googleBot: {
       index: true,
       follow: true,
@@ -150,10 +108,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ============================================================
-// ROOT LAYOUT
-// ============================================================
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -161,35 +115,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="vi" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <head>
-        {/* Material Symbols Outlined */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-
-      <body
-        className="
-          bg-white
-          font-sans
-          text-slate-800
-          text-[15px]
-          leading-relaxed
-          antialiased
-          selection:bg-brand-600
-          selection:text-white
-          min-h-screen
-          flex
-          flex-col
-        "
-      >
+      <body className="flex min-h-screen flex-col bg-white font-sans text-[15px] leading-relaxed text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
         <UtmCaptureTracker />
         <Header />
-
-        <main className="flex-grow flex flex-col">{children}</main>
-
+        <main className="flex flex-grow flex-col">{children}</main>
         <Footer />
+        <FloatingZaloCta />
       </body>
     </html>
   );

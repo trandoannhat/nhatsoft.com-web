@@ -3,7 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
+  color-scheme: light;
 }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -12,18 +14,20 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 
-  /* Bảng màu Brand - Định hướng Modern SaaS / Trẻ trung (Vibrant Indigo) */
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b4fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5; /* Màu chủ đạo: Indigo hiện đại, sáng và nổi bật */
-  --color-brand-700: #4338ca; /* Màu khi Hover: Đậm đà, chắc chắn */
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
-  --color-brand-950: #1e1b4b;
+  /* Unified NhatSoft Enterprise Deep Blue */
+  --color-brand: #1e40af;
+  --color-brand-hover: #1e3a8a;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #3b82f6;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1e40af;
+  --color-brand-700: #1e3a8a;
+  --color-brand-800: #172e6e;
+  --color-brand-900: #132354;
+  --color-brand-950: #0c1738;
 
   /* Bảng màu Slate tối ưu độ sâu */
   --color-slate-850: #152033;
@@ -31,11 +35,8 @@
   --color-slate-950: #080d1a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #f8fafc;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -69,8 +70,8 @@ body {
 }
 .hero-glow-light {
   background: radial-gradient(
-    700px circle at 50% 15%,
-    rgba(37, 99, 235, 0.07),
+    760px circle at 50% 15%,
+    rgba(30, 64, 175, 0.08),
     transparent 75%
   );
 }
